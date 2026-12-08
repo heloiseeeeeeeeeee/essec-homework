@@ -111,6 +111,7 @@ window.SESSIONS = [
     company: "LinkedIn Marketing Solutions",
     date: "13/11/2026",
     title: "LinkedIn",
+    art: "word", artWord: "LinkedIn",
     definition: "LinkedIn is the world's largest professional network, with more than 1.3 billion members, including 427 million in Asia-Pacific and 5.5 million in Singapore. It has evolved from a job site into a full ecosystem where professionals connect, learn, hire and sell, which allows both B2B and B2C brands to reach people in a professional mindset.",
     learnings: [
       { t: "A large, verified audience in a professional mindset",
@@ -208,6 +209,7 @@ window.SESSIONS = [
     company: "",
     date: "",
     title: "AI in marketing",
+    art: 2,
     definition: "Artificial intelligence is not new to marketing. A first generation of AI has long been used to predict and optimise, for example in ad targeting and bidding; a second, generative AI, now writes text and creates images and video. The session looked at what both can do for marketers, and at the risk of producing the same ideas as everyone else.",
     learnings: [
       { t: "AI is not new: from AI 1.0 to AI 2.0",
@@ -252,6 +254,7 @@ window.SESSIONS = [
     company: "TikTok",
     date: "",
     title: "TikTok",
+    art: "word", artWord: "TikTok",
     definition: "TikTok is a short-video entertainment platform where content is discovered through a personalised feed rather than through followers. For brands, it combines advertising, creator partnerships and, through TikTok Shop, direct shopping inside the app, so that discovery and purchase can happen in the same place.",
     learnings: [
       { t: "The new growth equation: community, creators, businesses",

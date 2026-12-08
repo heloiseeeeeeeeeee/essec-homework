@@ -30,8 +30,8 @@ $("#total").textContent = pad(SESSIONS.length);
 
 /* ---------- generative art, one motif per session ---------- */
 const arts = [];
-function makeArt(canvas, type, fg, bg) {
-  const a = { el: canvas, ctx: canvas.getContext("2d"), type, fg, bg, t: type * 3, speed: .5, visible: true, w: 0, h: 0 };
+function makeArt(canvas, type, fg, bg, word) {
+  const a = { el: canvas, ctx: canvas.getContext("2d"), type, fg, bg, word, t: (typeof type === "number" ? type : 1) * 3, speed: .5, visible: true, w: 0, h: 0 };
   const size = () => {
     const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
     a.w = r.width; a.h = r.height;
@@ -82,6 +82,14 @@ function draw(a) {
       } break; }
     case 6: // orbits
       for (let i = 0; i < 22; i++) { c.beginPath(); c.ellipse(cx, cy, m * .42, Math.max(1, m * .14 * (1 + .45 * Math.sin(t + i * .5))), i * Math.PI / 22 + t * .12, 0, TAU); c.stroke(); } break;
+    case "word": { // the platform's name, set in plain type, letters breathing in turn
+      const txt = a.word || "", fs = Math.min(m * .3, w * 1.5 / Math.max(txt.length, 1));
+      c.font = `700 ${fs}px Helvetica, Arial, sans-serif`; c.textBaseline = "middle"; c.textAlign = "left";
+      const widths = [...txt].map(ch => c.measureText(ch).width), total = widths.reduce((p, q) => p + q, 0);
+      let x = cx - total / 2;
+      [...txt].forEach((ch, k) => { c.globalAlpha = .35 + .65 * (.5 + .5 * Math.sin(t * 1.3 - k * .6)); c.fillText(ch, x, cy + Math.sin(t * 1.3 - k * .6) * fs * .04); x += widths[k]; });
+      c.globalAlpha = .25; for (let i = 0; i < 3; i++) { const yy = cy + fs * (.75 + i * .18); c.fillRect(cx - total / 2, yy, total * (.35 + .65 * (.5 + .5 * Math.sin(t * .8 + i))), 1); }
+      c.globalAlpha = 1; break; }
     case 7: { // rotating lattice
       const n = 9, s = m / n * .82, ox = cx - s * (n - 1) / 2, oy = cy - s * (n - 1) / 2;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = ox + i * s, y = oy + j * s, d = Math.hypot(x - cx, y - cy);
@@ -99,7 +107,7 @@ SESSIONS.forEach((s, i) => {
   b.innerHTML = `<div class="panel-meta"><b>Session ${i + 1}</b><span>${soon ? "" : s.date}</span></div><canvas></canvas>
     <div class="panel-text"><h3>${soon ? "Coming soon" : s.title}</h3>${s.speaker ? `<p>${s.speaker}</p>` : ""}</div>`;
   track.appendChild(b);
-  const art = makeArt(b.querySelector("canvas"), i, "#f2f2f0", "#161616");
+  const art = makeArt(b.querySelector("canvas"), s.art ?? i % 8, "#f2f2f0", "#161616", s.artWord);
   art.panel = true;
   if (soon) art.still = true;
   else { b.addEventListener("mouseenter", () => art.speed = 2.2); b.addEventListener("mouseleave", () => art.speed = .5); }
@@ -346,7 +354,7 @@ room.addEventListener("scroll", essayScroll, { passive: true });
 function fill(i) {
   if (roomArt) arts.splice(arts.indexOf(roomArt), 1);
   body.innerHTML = roomHTML(i);
-  roomArt = makeArt(body.querySelector(".r-art canvas"), i, "#000000", "#ffffff");
+  roomArt = makeArt(body.querySelector(".r-art canvas"), SESSIONS[i].art ?? i % 8, "#000000", "#ffffff", SESSIONS[i].artWord);
   roomArt.speed = .7;
   $("#where").textContent = `Session ${i + 1}`;
   $("#prev").disabled = !SESSIONS.some((x, k) => k < i && x.ready !== false); $("#nextBtn").disabled = !SESSIONS.some((x, k) => k > i && x.ready !== false);
