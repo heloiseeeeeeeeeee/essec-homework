@@ -59,11 +59,27 @@ function draw(a) {
     case 3: { // equaliser bars
       const n = 44, bw = w / n;
       for (let i = 0; i < n; i++) { const v = (.5 + .5 * Math.sin(i * .35 + t)) * (.5 + .5 * Math.cos(i * .12 - t * .6)), bh = Math.max(2, v * h * .8); c.fillRect(i * bw + bw * .3, cy - bh / 2, bw * .4, bh); } break; }
-    case 4: // spiral
-      c.beginPath(); for (let i = 0; i < 700; i++) { const ang = i * .16 + t * .35, r = i * m * .45 / 700, x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r, rr = 1 + .8 * Math.sin(i * .05 + t * 2); c.moveTo(x + rr, y); c.arc(x, y, rr, 0, TAU); } c.fill(); break;
-    case 5: { // moiré
-      const o = Math.cos(t * .6) * m * .12;
-      for (let i = 1; i < 40; i++) { const r = i * m * .016; c.beginPath(); c.arc(cx - o, cy, r, 0, TAU); c.stroke(); c.beginPath(); c.arc(cx + o, cy, r, 0, TAU); c.stroke(); } break; }
+    case 4: { // a field of numbers where 7 keeps coming back
+      const s = m / 7.5, cols = Math.floor(w / s), rows = Math.floor(h / s), ox = (w - cols * s) / 2, oy = (h - rows * s) / 2, others = [1, 2, 3, 4, 5, 6, 8, 9, 10];
+      c.textAlign = "center"; c.textBaseline = "middle";
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+        const r = Math.abs(Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1, r2 = Math.abs(Math.sin(i * 39.346 + j * 11.135) * 24634.6345) % 1;
+        const n = r < .33 ? 7 : others[Math.floor(r2 * 9)], x = ox + (i + .5) * s, y = oy + (j + .5) * s, glow = .5 + .5 * Math.sin(t * 1.2 - (i + j) * .45);
+        if (n === 7) { c.globalAlpha = .45 + .55 * glow; c.font = `600 ${s * (.5 + .12 * glow)}px Helvetica, Arial, sans-serif`; }
+        else { c.globalAlpha = .18; c.font = `400 ${s * .32}px Helvetica, Arial, sans-serif`; }
+        c.fillText(n === 10 ? 10 : n, x, y);
+      }
+      c.globalAlpha = 1; break; }
+    case 5: { // scrolling feed of video cards
+      const cols = 3, gap = m * .05, cw = (Math.min(w, m * 1.1) - gap * (cols + 1)) / cols, ch = cw * 1.7, x0 = cx - (cw * cols + gap * (cols - 1)) / 2;
+      for (let k = 0; k < cols; k++) {
+        const off = ((t * (14 + k * 6)) % (ch + gap)), x = x0 + k * (cw + gap);
+        for (let y = -ch - off + (k % 2) * ch * .45; y < h + ch; y += ch + gap) {
+          c.beginPath(); c.roundRect ? c.roundRect(x, y, cw, ch, cw * .12) : c.rect(x, y, cw, ch); c.stroke();
+          const px = x + cw / 2, py = y + ch / 2, s = cw * .12;
+          c.beginPath(); c.moveTo(px - s * .6, py - s); c.lineTo(px + s, py); c.lineTo(px - s * .6, py + s); c.closePath(); c.fill();
+        }
+      } break; }
     case 6: // orbits
       for (let i = 0; i < 22; i++) { c.beginPath(); c.ellipse(cx, cy, m * .42, Math.max(1, m * .14 * (1 + .45 * Math.sin(t + i * .5))), i * Math.PI / 22 + t * .12, 0, TAU); c.stroke(); } break;
     case 7: { // rotating lattice
