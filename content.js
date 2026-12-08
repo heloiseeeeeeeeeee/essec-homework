@@ -202,5 +202,92 @@ window.SESSIONS = [
   },
 
   /* ---------- Session 5 ---------- */
-  { ready: false }
+  {
+    speaker: "",
+    role: "",
+    company: "",
+    date: "",
+    title: "AI in marketing",
+    definition: "Artificial intelligence is not new to marketing. A first generation of AI has long been used to predict and optimise, for example in ad targeting and bidding; a second, generative AI, now writes text and creates images and video. The session looked at what both can do for marketers, and at the risk of producing the same ideas as everyone else.",
+    learnings: [
+      { t: "AI is not new: from AI 1.0 to AI 2.0",
+        d: "AI 1.0 is predictive: it analyses data to target audiences, set bids, recommend products and optimise campaigns, and has been part of advertising platforms for years. AI 2.0 is generative: it produces content such as copy, visuals and video from a prompt. What changed is not the presence of AI in marketing, but who can use it and for what." },
+      { t: "What AI does well: targeting, optimisation, time",
+        d: "The main benefits are better targeting and optimisation (reaching the right people and adjusting campaigns in real time) and savings in time and resources on repetitive tasks such as drafting variations, resizing assets or summarising data. These gains free time for strategy and creative thinking, if marketers choose to use it that way." },
+      { t: "Prompting is now a marketing skill",
+        d: "The quality of an AI output depends on the quality of the instruction. A good prompt works like a good creative brief: it gives context, the brand, the audience, the objective and the constraints, and asks for several options rather than one answer. Without this, AI tends to return the most common, and therefore least distinctive, result." }
+    ],
+
+    essay: {
+      title: "REFLECTION",
+      standfirst: "A simple classroom exercise showed how AI works better than any definition: asked to pick a number between 1 and 10, it almost always chooses 7. This reflection looks at what that reveals for marketers.",
+      chapters: [
+        { h: "The number 7 effect", blocks: [
+          "When people are asked to pick a number between 1 and 10, they do not choose at random: 7 comes up far more often than any other number. AI models, trained on what people have written, reproduce this preference and amplify it, answering 7 almost every time.[[In a YouGov survey, 33% of Britons picked 7. Studies of AI models find that they choose 7 for this question in a large majority of cases.]]",
+          { figure: "split", caption: "Out of 100 people asked to pick a number between 1 and 10, how many choose 7? Click each group." },
+          "The lesson goes beyond numbers. AI does not invent: it predicts the most likely answer from existing data. For a marketer, this means that an AI left to itself will tend to propose the most expected idea, the one that already dominates its training data."
+        ]},
+        { h: "Sameness as a brand risk", blocks: [
+          "This explains a growing concern in the industry: 86% of marketers say they have seen AI-generated content that resembles their competitors' work.[[Smartly, 2026 Digital Advertising Trends Report.]] The example of Jyske Bank, a Danish bank, discussed in class, illustrates the paradox: a campaign built with AI around the idea of being different ended up looking average.",
+          "This connects directly to How Brands Grow: distinctive brand assets are what make a brand recognisable, and sameness erodes them. AI can produce more content, faster, but if every brand uses the same tools with the same generic prompts, the result is a market where everything looks alike. Distinctiveness therefore depends more than ever on human choices: the brief, the brand's own codes, and the courage to reject the first, most obvious answer."
+        ]},
+        { h: "What I will do with it", blocks: [
+          "As a future marketer, I will use AI for what it does well, targeting, optimisation and saving time, while treating its first answer as the most predictable one rather than the best. In fashion and beauty, where brands live from their distinctiveness, the creative direction should remain human."
+        ]}
+      ]
+    },
+
+    split: {
+      parts: [
+        { label: "pick 7", pct: 33, d: "A third of people choose 7 when asked for a number between 1 and 10 (YouGov). It feels the most \u201crandom\u201d: odd, prime, not at the edges, not in the middle.", ex: "AI models trained on human data pick 7 almost every time." },
+        { label: "pick another number", pct: 67, d: "The other nine numbers share the remaining two thirds, with the edges (1, 2, 9, 10) chosen very rarely.", ex: "A truly random choice would give each number 10%." }
+      ]
+    }
+  },
+
+  /* ---------- Session 6 ---------- */
+  {
+    speaker: "",
+    role: "",
+    company: "TikTok",
+    date: "",
+    title: "TikTok",
+    definition: "TikTok is a short-video entertainment platform where content is discovered through a personalised feed rather than through followers. For brands, it combines advertising, creator partnerships and, through TikTok Shop, direct shopping inside the app, so that discovery and purchase can happen in the same place.",
+    learnings: [
+      { t: "The new growth equation: community, creators, businesses",
+        d: "TikTok presents growth as three connected parts: a community built on trust, transparency and authentic signals; creators, equipped with insights and matched with the right brand partners; and businesses, enabled to take part in culture with more ease, safety and scale." },
+      { t: "Choose the ad format for the objective",
+        d: "For maximum awareness, TopView is \u201cthe biggest billboard on TikTok\u201d, the first ad seen when opening the app, and TopFeed secures the first in-feed placement. Brand Auction Reach is the most flexible way to reach people at scale, while Reach & Frequency Standard Feed pre-books ads for messages that need certainty. The Pulse suite places ads next to the top 4% of trending, brand-suitable content, by theme (such as Beauty Pulse), by cultural moment (such as Valentine's Day) or next to premium publishers, with a trade-off between available inventory and precise context." },
+      { t: "TikTok Shop: build a hero product, then bundle it",
+        d: "Once a product becomes a hero SKU, bundling it raises the average order value: first as a twin pack with samples as gifts, then with a new item that answers a related need, and finally as a complete routine sold through LIVE shopping. NIVEA Thailand's \u201cPick-My-Bundle\u201d test increased livestream sales (GMV) by 16% versus the previous month, and bundles made up 49% of product orders; twin packs of the same product drove 45% of main orders against 4% for mixed bundles." }
+    ],
+
+    essay: {
+      title: "REFLECTION",
+      standfirst: "TikTok asks brands to join a culture rather than interrupt it, and increasingly to sell inside it. This reflection considers what that means for brand building, and where caution is needed.",
+      chapters: [
+        { h: "Brands as participants in culture", blocks: [
+          "On TikTok, the feed is driven by interest rather than by who you follow, which gives any brand a chance to be discovered but also makes attention very fragile. The platform's answer is to place brands within culture: next to trending content, around seasonal moments, with creators who already speak the community's language.",
+          "I find this approach coherent with how people use the app, but it carries a risk for brands. Being close to trends means being close to content a brand does not control, which is why brand suitability and context matter so much. The Pulse offers make this trade-off explicit: the more precise the context, the less inventory is available.[[Pulse placements range from broad adjacency to the top 4% of trending content in a market, to themed lineups and premium publisher content with hyper-targeted context but limited inventory.]] For premium brands, a narrower but safer context may be worth more than reach."
+        ]},
+        { h: "Commerce inside the feed", blocks: [
+          "The TikTok Shop examples showed how discovery and purchase are merging. The bundling strategy is essentially a product and pricing strategy run through content: identify the product people already want, then use it to introduce new ones.",
+          { figure: "chain", caption: "The hero SKU bundling strategy over a year, from TikTok's skincare example. Click a step, or play the sequence.", play: "Play the steps" },
+          "For beauty, this is highly relevant: routines lend themselves naturally to bundles, and LIVE shopping recreates the advice of a store assistant. I would still read the results with some caution. The figures come from the platform itself, and optimising for order value can encourage impulse buying and frequent promotions, which may weaken a premium brand's pricing over time. The NIVEA test also showed that customers preferred simple twin packs over mixed bundles, a reminder that what marketers find clever is not always what customers want."
+        ]},
+        { h: "What I will do with it", blocks: [
+          "As a future marketer in fashion and beauty, I would use TikTok to build cultural relevance through creators and carefully chosen contexts, and test TikTok Shop with a clear hero product. Decisions on pricing, promotions and brand image should stay with people who weigh long-term brand value, not only short-term sales."
+        ]}
+      ]
+    },
+
+    chain: [
+      { role: "Find the hero SKU", does: "Start from one product with proven demand, such as a salicylic acid serum.", note: "Month 1: let the product prove itself." },
+      { role: "Twin pack", does: "Sell it as a 2-piece set, with mask samples as giveaways.", note: "Raises average order value (AOV)." },
+      { role: "Hero + new item", does: "Bundle the hero with a new product that answers a related pain point, such as a mud mask.", note: "Incubates the next hero SKU." },
+      { role: "Sell in LIVE", does: "Promote the bundles in livestream shopping, where hosts explain and demonstrate.", note: "LIVE completes the conversion and drives up GMV." },
+      { role: "Full routine", does: "Offer a complete solution bundle covering the whole skincare process.", note: "From one product to a routine within a year." },
+      { role: "Judge the balance", does: "Check that bundles and promotions serve customers and protect the brand's price image.", note: "A human decision, not only a sales metric.", human: true }
+    ]
+  }
 ];

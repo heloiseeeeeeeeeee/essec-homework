@@ -79,7 +79,7 @@ SESSIONS.forEach((s, i) => {
   const b = document.createElement("button");
   const soon = s.ready === false;
   b.className = "panel" + (soon ? " soon" : ""); b.dataset.cursor = soon ? "Soon" : "Open";
-  b.setAttribute("aria-label", soon ? `Session ${i + 1}, coming soon` : `Open session ${i + 1}: ${s.title}, ${s.speaker}`);
+  b.setAttribute("aria-label", soon ? `Session ${i + 1}, coming soon` : `Open session ${i + 1}: ${s.title}${s.speaker ? ", " + s.speaker : ""}`);
   b.innerHTML = `<div class="panel-meta"><b>Session ${i + 1}</b><span>${soon ? "" : s.date}</span></div><canvas></canvas>
     <div class="panel-text"><h3>${soon ? "Coming soon" : s.title}</h3>${s.speaker ? `<p>${s.speaker}</p>` : ""}</div>`;
   track.appendChild(b);
@@ -146,7 +146,7 @@ function roomHTML(i) {
       <h2>${s.title}</h2>${s.subtitle ? `<p class="r-sub">${s.subtitle}</p>` : ""}
       ${s.definition ? `<p class="def">${s.definition}</p>` : ""}
       <dl class="who">
-        <div><dt>${/,| and /.test(s.speaker) ? "Speakers" : "Speaker"}</dt><dd>${s.speaker}</dd></div>
+        ${s.speaker ? `<div><dt>${/,| and /.test(s.speaker) ? "Speakers" : "Speaker"}</dt><dd>${s.speaker}</dd></div>` : ""}
         ${s.role || s.company ? `<div><dt>${s.role ? "Role" : "From"}</dt><dd>${[s.role, s.company].filter(Boolean).join(", ")}</dd></div>` : ""}
         ${s.date ? `<div><dt>Date</dt><dd>${s.date}</dd></div>` : ""}
       </dl>
@@ -155,7 +155,7 @@ function roomHTML(i) {
   </section>
 
   <section class="r-section">
-    <div class="r-title"><h3>Key<br>learnings</h3><p>The ideas from ${s.speaker} that I want to remember. Open each one for the detail.</p></div>
+    <div class="r-title"><h3>Key<br>learnings</h3><p>The ideas from ${s.speaker || "this session"} that I want to remember. Open each one for the detail.</p></div>
     <ul class="learn">
       ${s.learnings.map(l => `<li>
         <button class="l-head" aria-expanded="false" data-cursor="Read"><span>${l.t}</span><i class="l-icon" aria-hidden="true"></i></button>
